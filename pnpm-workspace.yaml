@@ -10,8 +10,8 @@ catalog:
   react-native: 0.88.1
   '@react-native/babel-preset': 0.88.1
   '@react-native/eslint-plugin': 0.88.1
-  react-native-nitro-modules: ^0.37.1
-  nitrogen: ^0.37.1
+  react-native-nitro-modules: 1.0.0-nightly.141.gd8c0fd3b1c0d
+  nitrogen: 1.0.0-nightly.141.gd8c0fd3b1c0d
   react-native-builder-bob: ^0.44.1
   typescript: ^7.0.2
   nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
@@ -38,38 +38,38 @@ overrides:
 minimumReleaseAgeExclude:
   - uuid@11.1.1
   - '@doko/react-native-yubikit'
-  - expo-glass-effect@57.0.3
-  - '@expo/cli@57.0.24 || 58.1.23'
-  - '@expo/fingerprint@0.20.13'
-  - '@expo/prebuild-config@57.0.16'
-  - expo-asset@57.0.17
-  - expo-constants@57.0.18
-  - expo-file-system@57.0.7 || 58.0.16
-  - expo-font@57.0.4
-  - expo-keep-awake@57.0.2
-  - expo-modules-autolinking@57.0.13
-  - expo-modules-core@57.0.18 || 58.2.1
-  - expo@57.0.22 || 58.1.1
+  - expo-glass-effect@57.0.3 || 59.0.0
+  - '@expo/cli@57.0.24 || 58.1.23 || 59.0.0'
+  - '@expo/fingerprint@0.20.13 || 0.23.0'
+  - '@expo/prebuild-config@57.0.16 || 59.0.0'
+  - expo-asset@57.0.17 || 59.0.0
+  - expo-constants@57.0.18 || 59.0.0
+  - expo-file-system@57.0.7 || 58.0.16 || 59.0.0
+  - expo-font@57.0.4 || 59.0.0
+  - expo-keep-awake@57.0.2 || 59.0.0
+  - expo-modules-autolinking@57.0.13 || 59.0.0
+  - expo-modules-core@57.0.18 || 58.2.1 || 59.0.0
+  - expo@57.0.22 || 58.1.1 || 59.0.0
   - '@expo/ui@57.0.18 || 58.1.0'
-  - expo-document-picker@57.0.2
-  - expo-image-picker@57.0.17
-  - expo-linking@57.0.10
-  - expo-local-authentication@57.0.3
-  - expo-router@57.0.21 || 58.0.34
-  - expo-secure-store@57.0.4
-  - expo-sharing@57.0.19
+  - expo-document-picker@57.0.2 || 59.0.0
+  - expo-image-picker@57.0.17 || 59.0.0
+  - expo-linking@57.0.10 || 59.0.0
+  - expo-local-authentication@57.0.3 || 59.0.0
+  - expo-router@57.0.21 || 58.0.34 || 59.0.0
+  - expo-secure-store@57.0.4 || 59.0.0
+  - expo-sharing@57.0.19 || 59.0.0
   - expo-symbols@57.0.3
   - expo-dev-client@57.0.19
   - expo-dev-launcher@57.0.20
   - expo-json-utils@57.0.2
   - expo-manifests@57.0.2
   - expo-updates-interface@57.0.2
-  - '@expo/metro-config@58.0.25'
-  - '@expo/metro-file-map@58.0.8'
-  - '@expo/router-server@58.0.25'
-  - babel-preset-expo@58.0.28
-  - expo-server@58.1.1
-  - '@expo/metro-runtime@58.0.18'
+  - '@expo/metro-config@58.0.25 || 59.0.0'
+  - '@expo/metro-file-map@58.0.8 || 59.0.0'
+  - '@expo/router-server@58.0.25 || 59.0.0'
+  - babel-preset-expo@58.0.28 || 59.0.0
+  - expo-server@58.1.1 || 59.0.0
+  - '@expo/metro-runtime@58.0.18 || 59.0.0'
   - nitro-hermes-darwin-arm64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
   - nitro-hermes-linux-x64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
   - nitro-hermes-windows64@0.0.0-g26fbb82fad39d9d06901adb1d6d630dacc84c877.b3bb940fc2ef06cd7
@@ -85,5 +85,37 @@ minimumReleaseAgeExclude:
   - nitro-ui-navigation@0.3.0
   - nitro-ui-renderer@0.3.0
   - nitro-ui-runtime@0.3.0
+  - '@expo/config-plugins@59.0.0'
+  - '@expo/config-types@59.0.0'
+  - '@expo/config@59.0.0'
+  - '@expo/devtools@59.0.0'
+  - '@expo/dom-webview@59.0.0'
+  - '@expo/env@2.7.0'
+  - '@expo/image-utils@0.13.0'
+  - '@expo/inline-modules@0.3.0'
+  - '@expo/json-file@11.3.0'
+  - '@expo/local-build-cache-provider@59.0.0'
+  - '@expo/log-box-utils@59.0.0'
+  - '@expo/log-box@59.0.0'
+  - '@expo/osascript@2.9.0'
+  - '@expo/package-manager@1.15.0'
+  - '@expo/platforms@59.0.0'
+  - '@expo/plist@0.11.0'
+  - '@expo/require-utils@59.0.0'
+  - '@expo/schema-utils@59.0.0'
+  - '@react-native/asset-utils@0.89.0'
+  - '@react-native/babel-plugin-codegen@0.89.0'
+  - '@react-native/codegen@0.89.0'
+  - '@react-native/debugger-frontend@0.89.0'
+  - '@react-native/debugger-shell@0.89.0'
+  - '@react-native/dev-middleware@0.89.0'
+  - '@react-native/js-polyfills@0.89.0'
+  - '@react-native/normalize-colors@0.89.0'
+  - expo-build-properties@59.0.0
+  - expo-image-loader@59.0.0
+  - expo-modules-cli@0.6.0
+  - expo-modules-jsi@59.0.0
+  - expo-splash-screen@59.0.0
+  - expo-status-bar@59.0.0
 patchedDependencies:
   '@expo/metro-config': patches/@expo__metro-config.patch

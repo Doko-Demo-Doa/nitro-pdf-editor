@@ -1,5 +1,5 @@
 #include <jni.h>
-#include "pdfeditorOnLoad.hpp"
+#include <PdfEditor/private/pdfeditorOnLoad.hpp>
 
 #include <fbjni/fbjni.h>
 

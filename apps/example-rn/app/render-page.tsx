@@ -1,9 +1,7 @@
-import PagerView, { type PagerViewRef } from '@expo/ui/community/pager-view';
 import * as Sharing from 'expo-sharing';
 import { Button, Typography } from 'heroui-native';
-import { useCallback, useRef, useState } from 'react';
-import { Image, View } from 'react-native';
-import { useResolveClassNames } from 'uniwind';
+import { type ComponentRef, useCallback, useRef, useState } from 'react';
+import { Image, ScrollView, View } from 'react-native';
 
 import { LogView } from '@/components/LogView';
 import { demoPdfPath } from '@/utils/pdf';
@@ -19,11 +17,8 @@ export default function RenderPageExample() {
   const [pageImages, setPageImages] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(0);
   const [rendering, setRendering] = useState(false);
-  const pagerRef = useRef<PagerViewRef>(null);
-  // PagerView (a native SwiftUI/Compose host, not a plain RN View) only takes
-  // a `style` prop, so its Tailwind classes need resolving to a style object
-  // rather than passed as `className` directly.
-  const pagerStyle = useResolveClassNames('flex-1 overflow-hidden rounded-2xl');
+  const [pagerWidth, setPagerWidth] = useState(0);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   const render = useCallback(async () => {
     if (!doc) return;
@@ -40,7 +35,7 @@ export default function RenderPageExample() {
       }
       setPageImages(uris);
       setCurrentPage(0);
-      pagerRef.current?.setPageWithoutAnimation(0);
+      scrollRef.current?.scrollTo({ x: 0, animated: false });
       log(`Rendered ${uris.length} page${uris.length === 1 ? '' : 's'}`);
     } catch (error) {
       log(`Error: ${String(error)}`);
@@ -74,22 +69,30 @@ export default function RenderPageExample() {
 
       {pageImages.length > 0 && (
         <>
-          <PagerView
-            ref={pagerRef}
-            style={pagerStyle}
-            onPageSelected={(event) =>
-              setCurrentPage(event.nativeEvent.position)
-            }
+          <ScrollView
+            ref={scrollRef}
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            className="flex-1 overflow-hidden rounded-2xl"
+            onLayout={(event) => setPagerWidth(event.nativeEvent.layout.width)}
+            onMomentumScrollEnd={(event) => {
+              if (pagerWidth > 0) {
+                setCurrentPage(
+                  Math.round(event.nativeEvent.contentOffset.x / pagerWidth)
+                );
+              }
+            }}
           >
             {pageImages.map((uri) => (
               <Image
                 key={uri}
                 source={{ uri }}
-                className="flex-1"
+                style={{ width: pagerWidth || 320, height: '100%' }}
                 resizeMode="contain"
               />
             ))}
-          </PagerView>
+          </ScrollView>
 
           <Button variant="outline" onPress={saveCurrentPage}>
             Save page {currentPage + 1}

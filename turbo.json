@@ -80,6 +80,7 @@
         "!ios/Pods/**",
         "../../packages/react-native-pdf-editor/package.json",
         "../../packages/react-native-pdf-editor/nitro.json",
+        "../../packages/react-native-pdf-editor/Package.swift",
         "../../packages/react-native-pdf-editor/*.podspec",
         "../../packages/react-native-pdf-editor/ios/**",
         "!../../packages/react-native-pdf-editor/ios/Frameworks/**",

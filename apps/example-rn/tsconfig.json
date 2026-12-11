@@ -12,6 +12,6 @@
       "@/*": ["./*"]
     }
   },
-  "exclude": ["../../packages/react-native-pdf-editor/lib"],
+  "exclude": ["../../packages/react-native-pdf-editor/lib", "ios", "android"],
   "include": ["**/*.ts", "**/*.tsx", "uniwind.d.ts"]
 }

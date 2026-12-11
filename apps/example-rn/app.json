@@ -8,7 +8,8 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "experiments": {
-      "reactCompiler": true
+      "reactCompiler": true,
+      "swiftPackageManager": true
     },
     "ios": {
       "supportsTablet": true,
@@ -66,7 +67,6 @@
       ],
       "expo-secure-store",
       "react-native-quick-crypto",
-      "./plugins/withYubiKitPodfile.js",
       "expo-sharing",
       "expo-status-bar",
       [

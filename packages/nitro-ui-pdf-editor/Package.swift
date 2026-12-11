@@ -50,8 +50,8 @@ let package = Package(
   targets: [
     .binaryTarget(
       name: "PoDoFo",
-      url: "https://github.com/Doko-Demo-Doa/podofo/releases/download/v0.1.3/PoDoFo-0.1.3.xcframework.zip",
-      checksum: "ae423da429700be8b1d63004542f8aa029102c55b18e4776d13f1674a09e9129"
+      url: "https://github.com/Doko-Demo-Doa/podofo/releases/download/v0.1.4/PoDoFo-0.1.4.xcframework.zip",
+      checksum: "70cea74927979398f455566a2c6ad65a11f05f985328cf4980e47ee7d8fcbe25"
     ),
     .target(
       name: "\(name)Cxx",

@@ -1,36 +1,83 @@
-import { Button, Typography } from 'heroui-native';
-import { useRef, useState } from 'react';
-import { Modal, View, useWindowDimensions } from 'react-native';
+import { PdfDocument, PdfRenderer } from '@doko/react-native-pdf-editor';
+import { File, Paths } from 'expo-file-system';
+import { Button } from 'heroui-native';
+import { useMemo, useRef, useState } from 'react';
 import {
-  SignatureInk,
-  type SignatureInkHandle,
-} from 'react-native-signature-ink';
-import { useResolveClassNames } from 'uniwind';
+  Modal,
+  PanResponder,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 const CANVAS_HEIGHT = 220;
-const CANVAS_PADDING = 32;
+const CANVAS_PADDING = 24;
 const SHEET_PADDING = 16;
+
+interface Point {
+  x: number;
+  y: number;
+}
 
 export interface SignaturePadProps {
   visible: boolean;
   onCancel: () => void;
-  /** Base64 PNG (no data URL prefix), leaf-first ink over a white background. */
+  /** Base64 PNG (no data URL prefix), ink over a white background. */
   onDone: (base64Png: string) => void;
+}
+
+function strokeToSvgPath(points: Point[]): string {
+  if (points.length === 0) return '';
+  return points
+    .map(
+      (p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`
+    )
+    .join(' ');
 }
 
 export function SignaturePad({ visible, onCancel, onDone }: SignaturePadProps) {
   const { width: windowWidth } = useWindowDimensions();
-  const canvasWidth = windowWidth - (CANVAS_PADDING + SHEET_PADDING) * 2;
-  const [isEmpty, setIsEmpty] = useState(true);
+  const canvasWidth = Math.max(
+    200,
+    windowWidth - (CANVAS_PADDING + SHEET_PADDING) * 2
+  );
+  const [strokes, setStrokes] = useState<Point[][]>([]);
   const [isCapturing, setIsCapturing] = useState(false);
-  const signatureRef = useRef<SignatureInkHandle>(null);
-  // SignatureInk (a native canvas view) only takes a `style` prop, so its
-  // Tailwind class needs resolving to a style object rather than `className`.
-  const signatureStyle = useResolveClassNames('flex-1');
+  const activeStrokeRef = useRef<Point[]>([]);
+
+  const panResponder = useMemo(
+    () =>
+      PanResponder.create({
+        onStartShouldSetPanResponder: () => true,
+        onMoveShouldSetPanResponder: () => true,
+        onPanResponderGrant: (evt) => {
+          const { locationX, locationY } = evt.nativeEvent;
+          const nextStroke = [{ x: locationX, y: locationY }];
+          activeStrokeRef.current = nextStroke;
+          setStrokes((prev) => [...prev, nextStroke]);
+        },
+        onPanResponderMove: (evt) => {
+          const { locationX, locationY } = evt.nativeEvent;
+          const updated = [
+            ...activeStrokeRef.current,
+            { x: locationX, y: locationY },
+          ];
+          activeStrokeRef.current = updated;
+          setStrokes((prev) => [...prev.slice(0, -1), updated]);
+        },
+        onPanResponderRelease: () => {
+          activeStrokeRef.current = [];
+        },
+      }),
+    []
+  );
+
+  const isEmpty = strokes.length === 0;
 
   const handleClear = () => {
-    signatureRef.current?.clear();
-    setIsEmpty(true);
+    activeStrokeRef.current = [];
+    setStrokes([]);
   };
 
   const handleCancel = () => {
@@ -39,11 +86,45 @@ export function SignaturePad({ visible, onCancel, onDone }: SignaturePadProps) {
   };
 
   const handleDone = async () => {
-    if (isEmpty) return;
+    if (isEmpty || isCapturing) return;
     setIsCapturing(true);
     try {
-      const base64 = await signatureRef.current?.toBase64({ format: 'png' });
-      if (!base64) return;
+      const pdfFile = new File(Paths.cache, `sig-pad-${Date.now()}.pdf`);
+      const pngFile = new File(Paths.cache, `sig-pad-${Date.now()}.png`);
+      const pdfPath = pdfFile.uri.replace(/^file:\/\//, '');
+      const pngPath = pngFile.uri.replace(/^file:\/\//, '');
+
+      const doc = PdfDocument.create();
+      const page = doc.createPage(canvasWidth, CANVAS_HEIGHT);
+      const painter = page.createPainter();
+      painter.setStrokingColorRGB(0.08, 0.14, 0.32);
+
+      for (const stroke of strokes) {
+        for (let i = 1; i < stroke.length; i += 1) {
+          const prev = stroke[i - 1]!;
+          const curr = stroke[i]!;
+          painter.drawLine(
+            prev.x,
+            CANVAS_HEIGHT - prev.y,
+            curr.x,
+            CANVAS_HEIGHT - curr.y
+          );
+        }
+      }
+      painter.finishDrawing();
+      await doc.save(pdfPath);
+
+      const bitmap = await PdfRenderer.renderPageToBitmap({
+        path: pdfPath,
+        pageIndex: 0,
+        scale: 2,
+      });
+      await PdfRenderer.writeBitmapToImage(bitmap, {
+        outputPath: pngPath,
+        format: 'png',
+      });
+
+      const base64 = await pngFile.base64();
       handleClear();
       onDone(base64);
     } finally {
@@ -58,48 +139,41 @@ export function SignaturePad({ visible, onCancel, onDone }: SignaturePadProps) {
         style={{ padding: CANVAS_PADDING }}
       >
         <View className="gap-3 rounded-2xl bg-white p-4">
-          <Typography type="h6">Draw your signature</Typography>
-          <Typography type="body-sm" color="muted">
-            Sign with your finger or a stylus. This becomes the visible
-            signature image embedded in the PDF.
-          </Typography>
-
+          <Text className="text-lg font-semibold text-zinc-900">
+            Draw signature
+          </Text>
           <View
-            className="overflow-hidden rounded-lg border border-border bg-white"
+            {...panResponder.panHandlers}
+            className="overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50"
             style={{ width: canvasWidth, height: CANVAS_HEIGHT }}
           >
-            <SignatureInk
-              ref={signatureRef}
-              style={signatureStyle}
-              backgroundColor="#ffffff"
-              penColor="#000000"
-              onChange={(e) => setIsEmpty(e.isEmpty)}
-            />
+            <Svg width={canvasWidth} height={CANVAS_HEIGHT}>
+              {strokes.map((stroke, idx) => (
+                <Path
+                  key={idx}
+                  d={strokeToSvgPath(stroke)}
+                  stroke="#142452"
+                  strokeWidth={3}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+              ))}
+            </Svg>
           </View>
-
-          <View className="flex-row gap-2">
-            <Button
-              className="flex-1"
-              variant="outline"
-              onPress={handleCancel}
-              isDisabled={isCapturing}
-            >
+          <View className="flex-row justify-end gap-2">
+            <Button variant="ghost" onPress={handleClear} isDisabled={isEmpty}>
+              Clear
+            </Button>
+            <Button variant="secondary" onPress={handleCancel}>
               Cancel
             </Button>
             <Button
-              className="flex-1"
-              variant="outline"
-              onPress={handleClear}
-              isDisabled={isCapturing || isEmpty}
-            >
-              Clear
-            </Button>
-            <Button
-              className="flex-1"
+              variant="primary"
               onPress={handleDone}
-              isDisabled={isCapturing || isEmpty}
+              isDisabled={isEmpty || isCapturing}
             >
-              {isCapturing ? 'Saving...' : 'Done'}
+              {isCapturing ? 'Saving…' : 'Use signature'}
             </Button>
           </View>
         </View>
