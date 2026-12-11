@@ -141,6 +141,9 @@
     "github": {
       "release": false
     },
+    "hooks": {
+      "after:bump": "node ../../scripts/sync-version.mjs ${version}"
+    },
     "plugins": {
       "@release-it/conventional-changelog": {
         "preset": {
