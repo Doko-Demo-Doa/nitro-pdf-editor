@@ -1,9 +1,13 @@
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+
 import { PdfDocument } from '@doko/react-native-pdf-editor';
 import { Ionicons } from '@expo/vector-icons';
-import { Link } from 'expo-router';
+import { useNavigation } from '@react-navigation/native';
 import { Button, Card, Spinner, Typography, useToast } from 'heroui-native';
 import { Pressable, ScrollView, View } from 'react-native';
 import { FadeIn } from 'react-native-reanimated';
+
+import type { RootStackParamList } from '@/app/_layout';
 
 import { MasterLayout } from '@/components/MasterLayout';
 import { useSourceDocument } from '@/utils/useSourceDocument';
@@ -14,8 +18,10 @@ function createSample() {
   return doc;
 }
 
+type ExampleRoute = Exclude<keyof RootStackParamList, 'index'>;
+
 type Example = {
-  href: string;
+  route: ExampleRoute;
   title: string;
   icon: keyof typeof Ionicons.glyphMap;
   badgeClassName: string;
@@ -24,70 +30,70 @@ type Example = {
 
 const EXAMPLES: Example[] = [
   {
-    href: '/add-page',
+    route: 'add-page',
     title: 'Add page',
     icon: 'document-attach-outline',
     badgeClassName: 'bg-blue-500/15',
     iconColor: '#3b82f6',
   },
   {
-    href: '/add-text',
+    route: 'add-text',
     title: 'Add text',
     icon: 'text-outline',
     badgeClassName: 'bg-violet-500/15',
     iconColor: '#8b5cf6',
   },
   {
-    href: '/rotate',
+    route: 'rotate',
     title: 'Rotate',
     icon: 'refresh-outline',
     badgeClassName: 'bg-amber-500/15',
     iconColor: '#f59e0b',
   },
   {
-    href: '/sign',
+    route: 'sign',
     title: 'Sign',
     icon: 'create-outline',
     badgeClassName: 'bg-emerald-500/15',
     iconColor: '#10b981',
   },
   {
-    href: '/sign-yubikey',
+    route: 'sign-yubikey',
     title: 'Sign with YubiKey',
     icon: 'key-outline',
     badgeClassName: 'bg-teal-500/15',
     iconColor: '#14b8a6',
   },
   {
-    href: '/verify-signature',
+    route: 'verify-signature',
     title: 'Verify signature',
     icon: 'shield-checkmark-outline',
     badgeClassName: 'bg-cyan-500/15',
     iconColor: '#06b6d4',
   },
   {
-    href: '/password',
+    route: 'password',
     title: 'Password',
     icon: 'lock-closed-outline',
     badgeClassName: 'bg-rose-500/15',
     iconColor: '#f43f5e',
   },
   {
-    href: '/diagnostics',
+    route: 'diagnostics',
     title: 'Diagnostics',
     icon: 'pulse-outline',
     badgeClassName: 'bg-fuchsia-500/15',
     iconColor: '#d946ef',
   },
   {
-    href: '/render-page',
+    route: 'render-page',
     title: 'Render page',
     icon: 'image-outline',
     badgeClassName: 'bg-orange-500/15',
     iconColor: '#f97316',
   },
   {
-    href: '/metadata',
+    route: 'metadata',
     title: 'Metadata',
     icon: 'information-circle-outline',
     badgeClassName: 'bg-indigo-500/15',
@@ -96,6 +102,8 @@ const EXAMPLES: Example[] = [
 ];
 
 export default function Home() {
+  const navigation =
+    useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { doc, sourceLabel, generateSample, pickFile, loading } =
     useSourceDocument();
   const { toast } = useToast();
@@ -154,31 +162,28 @@ export default function Home() {
           <>
             <View className="flex-row flex-wrap gap-3">
               {EXAMPLES.map((example) => (
-                <Link
-                  key={example.href}
-                  href={example.href}
-                  asChild
-                  className="w-[47%]"
+                <Pressable
+                  key={example.route}
+                  onPress={() => navigation.navigate(example.route)}
+                  className="w-[47%] active:opacity-70"
                 >
-                  <Pressable className="active:opacity-70">
-                    <Card variant="secondary">
-                      <Card.Header>
-                        <View
-                          className={`h-11 w-11 items-center justify-center rounded-2xl ${example.badgeClassName}`}
-                        >
-                          <Ionicons
-                            name={example.icon}
-                            size={22}
-                            color={example.iconColor}
-                          />
-                        </View>
-                      </Card.Header>
-                      <Card.Body className="mt-3">
-                        <Card.Description>{example.title}</Card.Description>
-                      </Card.Body>
-                    </Card>
-                  </Pressable>
-                </Link>
+                  <Card variant="secondary">
+                    <Card.Header>
+                      <View
+                        className={`h-11 w-11 items-center justify-center rounded-2xl ${example.badgeClassName}`}
+                      >
+                        <Ionicons
+                          name={example.icon}
+                          size={22}
+                          color={example.iconColor}
+                        />
+                      </View>
+                    </Card.Header>
+                    <Card.Body className="mt-3">
+                      <Card.Description>{example.title}</Card.Description>
+                    </Card.Body>
+                  </Card>
+                </Pressable>
               ))}
             </View>
           </>

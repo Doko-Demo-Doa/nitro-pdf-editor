@@ -37,8 +37,8 @@ let package = Package(
   targets: [
     .binaryTarget(
       name: "PoDoFo",
-      url: "https://github.com/Doko-Demo-Doa/podofo/releases/download/v0.1.4/PoDoFo-0.1.4.xcframework.zip",
-      checksum: "70cea74927979398f455566a2c6ad65a11f05f985328cf4980e47ee7d8fcbe25"
+      url: "https://github.com/Doko-Demo-Doa/podofo/releases/download/v0.1.5/PoDoFo-0.1.5.xcframework.zip",
+      checksum: "975454d128a1dd20ae09d1695419452079f846820159b3b5ee91ab241b923888"
     ),
     .target(
       name: "PdfEditor",

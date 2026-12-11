@@ -1,47 +1,102 @@
-import { Stack } from 'expo-router';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { HeroUINativeProvider } from 'heroui-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import '../global.css';
+import AddPageExample from './add-page';
+import AddTextExample from './add-text';
+import DiagnosticsExample from './diagnostics';
+import Home from './index';
+import MetadataExample from './metadata';
+import PasswordExample from './password';
+import RenderPageExample from './render-page';
+import RotateExample from './rotate';
+import SignExample from './sign';
+import SignYubiKeyExample from './sign-yubikey';
+import VerifySignatureExample from './verify-signature';
+
+export type RootStackParamList = {
+  'index': undefined;
+  'add-page': undefined;
+  'add-text': undefined;
+  'rotate': undefined;
+  'sign': undefined;
+  'sign-yubikey': undefined;
+  'verify-signature': undefined;
+  'password': undefined;
+  'render-page': undefined;
+  'metadata': undefined;
+  'diagnostics': undefined;
+};
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <HeroUINativeProvider>
         <SafeAreaProvider>
-          {/* The Stack's header already accounts for the top inset; only the
-            bottom (home indicator) needs handling, and since Stack always
-            renders exactly one full-screen child, wrapping it once here
-            covers every screen without touching each one individually. */}
-          <Stack>
-            <Stack.Screen
-              name="index"
-              options={{ title: 'PDF Editor', headerShown: false }}
-            />
-            <Stack.Screen name="add-page" options={{ title: 'Add page' }} />
-            <Stack.Screen name="add-text" options={{ title: 'Add text' }} />
-            <Stack.Screen name="rotate" options={{ title: 'Rotate' }} />
-            <Stack.Screen name="sign" options={{ title: 'Sign' }} />
-            <Stack.Screen
-              name="sign-yubikey"
-              options={{ title: 'Sign with YubiKey' }}
-            />
-            <Stack.Screen
-              name="verify-signature"
-              options={{ title: 'Verify signature' }}
-            />
-            <Stack.Screen name="password" options={{ title: 'Password' }} />
-            <Stack.Screen
-              name="render-page"
-              options={{ title: 'Render page' }}
-            />
-            <Stack.Screen name="metadata" options={{ title: 'Metadata' }} />
-            <Stack.Screen
-              name="diagnostics"
-              options={{ title: 'Diagnostics' }}
-            />
-          </Stack>
+          <NavigationContainer>
+            <Stack.Navigator initialRouteName="index">
+              <Stack.Screen
+                name="index"
+                component={Home}
+                options={{ title: 'PDF Editor', headerShown: false }}
+              />
+              <Stack.Screen
+                name="add-page"
+                component={AddPageExample}
+                options={{ title: 'Add page' }}
+              />
+              <Stack.Screen
+                name="add-text"
+                component={AddTextExample}
+                options={{ title: 'Add text' }}
+              />
+              <Stack.Screen
+                name="rotate"
+                component={RotateExample}
+                options={{ title: 'Rotate' }}
+              />
+              <Stack.Screen
+                name="sign"
+                component={SignExample}
+                options={{ title: 'Sign' }}
+              />
+              <Stack.Screen
+                name="sign-yubikey"
+                component={SignYubiKeyExample}
+                options={{ title: 'Sign with YubiKey' }}
+              />
+              <Stack.Screen
+                name="verify-signature"
+                component={VerifySignatureExample}
+                options={{ title: 'Verify signature' }}
+              />
+              <Stack.Screen
+                name="password"
+                component={PasswordExample}
+                options={{ title: 'Password' }}
+              />
+              <Stack.Screen
+                name="render-page"
+                component={RenderPageExample}
+                options={{ title: 'Render page' }}
+              />
+              <Stack.Screen
+                name="metadata"
+                component={MetadataExample}
+                options={{ title: 'Metadata' }}
+              />
+              <Stack.Screen
+                name="diagnostics"
+                component={DiagnosticsExample}
+                options={{ title: 'Diagnostics' }}
+              />
+            </Stack.Navigator>
+          </NavigationContainer>
         </SafeAreaProvider>
       </HeroUINativeProvider>
     </GestureHandlerRootView>
