@@ -16,7 +16,7 @@
     "format:check": "oxfmt --check",
     "format:native": "./code-format.sh",
     "format:native:check": "./code-format.sh --check",
-    "release": "pnpm --filter @doko/react-native-pdf-editor exec release-it --only-version"
+    "release": "release-it --only-version"
   },
   "devDependencies": {
     "@commitlint/config-conventional": "^21.2.4",
@@ -38,5 +38,25 @@
       "@commitlint/config-conventional"
     ]
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.16.1",
+  "release-it": {
+    "git": {
+      "commitMessage": "chore: release ${version}",
+      "tagName": "v${version}"
+    },
+    "npm": false,
+    "github": {
+      "release": false
+    },
+    "hooks": {
+      "after:bump": "node scripts/sync-version.mjs ${version}"
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "preset": {
+          "name": "angular"
+        }
+      }
+    }
+  }
 }

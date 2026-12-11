@@ -1,4 +1,3 @@
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +14,7 @@ const repoRoot = path.resolve(
 );
 
 const targets = [
+  'packages/react-native-pdf-editor/package.json',
   'packages/nitro-ui-pdf-editor/package.json',
   'packages/pdf-editor-core/package.json',
 ];
@@ -26,5 +26,3 @@ for (const relativePath of targets) {
   fs.writeFileSync(fullPath, `${JSON.stringify(pkg, null, 2)}\n`);
   console.log(`Updated ${relativePath} -> ${version}`);
 }
-
-execFileSync('git', ['add', ...targets], { cwd: repoRoot, stdio: 'inherit' });
