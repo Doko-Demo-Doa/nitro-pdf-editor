@@ -29,8 +29,9 @@ jobs:
           TAG_VERSION="${GITHUB_REF_NAME#v}"
           RN_VERSION="$(node -p "require('./packages/react-native-pdf-editor/package.json').version")"
           NITRO_VERSION="$(node -p "require('./packages/nitro-ui-pdf-editor/package.json').version")"
-          if [ "$TAG_VERSION" != "$RN_VERSION" ] || [ "$TAG_VERSION" != "$NITRO_VERSION" ]; then
-            echo "Tag ($TAG_VERSION) must match react-native-pdf-editor ($RN_VERSION) and nitro-ui-pdf-editor ($NITRO_VERSION)"
+          CORE_VERSION="$(node -p "require('./packages/pdf-editor-core/package.json').version")"
+          if [ "$TAG_VERSION" != "$RN_VERSION" ] || [ "$TAG_VERSION" != "$NITRO_VERSION" ] || [ "$TAG_VERSION" != "$CORE_VERSION" ]; then
+            echo "Tag ($TAG_VERSION) must match react-native-pdf-editor ($RN_VERSION), nitro-ui-pdf-editor ($NITRO_VERSION), and pdf-editor-core ($CORE_VERSION)"
             exit 1
           fi
 

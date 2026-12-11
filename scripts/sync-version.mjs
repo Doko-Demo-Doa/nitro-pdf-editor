@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -25,3 +26,5 @@ for (const relativePath of targets) {
   fs.writeFileSync(fullPath, `${JSON.stringify(pkg, null, 2)}\n`);
   console.log(`Updated ${relativePath} -> ${version}`);
 }
+
+execFileSync('git', ['add', ...targets], { cwd: repoRoot, stdio: 'inherit' });
