@@ -1,6 +1,6 @@
 {
   "name": "nitro-ui-pdf-editor",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "description": "NitroUI PDF editor, powered by PoDoFo with PAdES signing support.",
   "keywords": [
     "android",
