@@ -15,9 +15,9 @@ catalog:
   react-native-builder-bob: ^0.44.1
   typescript: ^7.0.2
   nitro-core: 1.0.0-alpha.nightly.137.gd4793c40b8b8
-  nitro-ui-cli: 0.3.0
-  nitro-ui-core: 0.3.0
-  nitro-ui-renderer: 0.3.0
+  nitro-ui-cli: 0.5.0
+  nitro-ui-core: 0.5.0
+  nitro-ui-renderer: 0.5.0
 
 nodeLinker: hoisted
 autoInstallPeers: true
@@ -117,5 +117,6 @@ minimumReleaseAgeExclude:
   - expo-modules-jsi@59.0.0
   - expo-splash-screen@59.0.0
   - expo-status-bar@59.0.0
+  - nitro-ui-macos@0.0.7
 patchedDependencies:
   '@expo/metro-config': patches/@expo__metro-config.patch
