@@ -1,6 +1,6 @@
 {
   "$schema": "https://nitro.margelo.com/nitro.schema.json",
-  "environment": "bare",
+  "environment": "react-native",
   "cxxNamespace": ["pdfeditor"],
   "apple": {
     "moduleName": "PdfEditor"
