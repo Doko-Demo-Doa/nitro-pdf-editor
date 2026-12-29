@@ -39,7 +39,7 @@
     "expo-splash-screen": "~59.0.0",
     "expo-status-bar": "~59.0.0",
     "heroui-native": "^1.1.1",
-    "node-forge": "^1.4.4",
+    "node-forge": "^1.5.0",
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "^7.91.0",
